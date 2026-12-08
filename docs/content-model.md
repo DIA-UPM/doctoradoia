@@ -12,7 +12,7 @@ data/
 ├── people.json                  professors (shared by both languages)    → schemas/people.schema.json
 ├── redirects.json               redirects kept from the original site
 ├── es/                          Spanish
-│   ├── pages/<key>.json         one file per page                        → schemas/page.schema.json
+│   ├── pages/<key>.json         one file per page                        → schemas/page.schema.json (+ page-content.schema.json)
 │   ├── research-lines.json      research lines/groups                    → schemas/research-lines.schema.json
 │   ├── training-activities.json training activities                      → schemas/training-activities.schema.json
 │   └── system.json              404 page and search texts                → schemas/system.schema.json
@@ -74,9 +74,9 @@ Content by page type (`es` shown; `en` has the same structure):
 
 | Page (key) | `content` fields |
 |---|---|
-| Home (`home`) | `hero` {`programme`, `intro`, `places`, `researchLines[5]` (title + topics around the sphere), `video`, `videoPoster`}, `heroMobile` {`programme`, `places`, `intro`}, `researchTabs` {`heading`, `tabs[5]`, `lines[5]`}, `researchIntro` {`heading`, `image`, `imageAlt`, `text`}, `purpose` {`heading`, `items[2]` {title, text}}, `strengths` {`heading`, `items[7]` {title, description}}, `history` {`heading`, `body`} |
+| Home (`home`) | `hero` {`programme`, `intro`, `places`, `researchLines[5]` (title + topics around the sphere), `video`, `videoPoster`} (used by the desktop and the mobile hero), `researchTabs` {`heading`, `tabs[5]`, `lines[5]` {title} — the topics are `hero.researchLines[i].subtitle`}, `researchIntro` {`heading`, `image`, `imageAlt`, `text`}, `purpose` {`heading`, `items[2]` {title, text}}, `strengths` {`heading`, `items[7]` {title, description}}, `history` {`heading`, `body`} |
 | Objectives (`objetivos`) | `hero` {`eyebrow`, `title`, `subtitle`, `button` {url, label}}, `objectives` {`heading`, `items[5]` {image, imageAlt, title, description}}, `competences` {`tabs[3]`, `panels[3].body`} |
-| Admission (`acceso`) | `hero` {`title`, `subtitle`, `intro`}, `steps[5]` {title, subtitle, body} (desktop), `stepsMobile[5]` (mobile copy, ES only), `details` {`tabs[5]`, `panels[5]` {body, capacities, priorKnowledge}} |
+| Admission (`acceso`) | `hero` {`title`, `subtitle`, `intro`}, `steps[5]` {title, subtitle, body} (desktop and mobile), `details` {`tabs[5]`, `panels[5]` {body, capacities, priorKnowledge}} |
 | Support (`apoyo`) | `hero` {`title`, `subtitle`, `intro`}, `sections` {`tabs[5]`, `panels[5].body`} |
 | Research (`investigacion`) | `hero` {`eyebrow`, `title`, `subtitle`} — the tabs come from **research-lines.json** |
 | Training (`formacion`) | `hero`, `intro`, `schedule` {`intro`, `tableId`, `columns[]`, `rows[][]`} — the tabs come from **training-activities.json** |
@@ -87,6 +87,14 @@ Content by page type (`es` shown; `en` has the same structure):
 
 "Heading" objects (`{title, subtitle}`) correspond to the Essential Blocks heading of the
 original page; an empty string keeps an element that was empty on the original.
+
+**Content only.** `content` holds texts, links and images, never design: block ids, tags,
+animations and the desktop/mobile variants live in the templates (`src/templates/pages/`). A text
+that appears in several places of a page (desktop and mobile versions, hero and tabs) is stored
+once and the template reuses it. `schemas/page-content.schema.json` describes the `content` of
+each page key (`definitions/<key>`); `npm run validate` checks it (unknown fields are errors), and
+its Spanish `title`/`description` are the labels and help shown by content editors such as the
+gestor. Technical fields of `page.schema.json` are marked `readOnly` (editors hide them).
 
 ### Research line (`data/<lang>/research-lines.json` → `lines[]`, collection)
 | Field | Req. | Description |

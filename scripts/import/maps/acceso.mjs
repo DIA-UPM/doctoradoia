@@ -1,3 +1,5 @@
+// NOTE: historical import map. After the import the mobile copies (heroMobile / stepsMobile /
+// researchTabs.lines[].subtitle) were merged into the desktop texts; see docs/content-model.md.
 // Readable JSON field names: "Acceso y admisión" page.
 export default {
   names: {

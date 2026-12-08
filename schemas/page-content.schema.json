@@ -1,0 +1,662 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "page-content.schema.json",
+  "title": "Textos de las páginas",
+  "description": "Campo «content» de data/<idioma>/pages/<clave>.json: una definición por clave de página (definitions/<clave>). Solo contenido: el diseño (identificadores de bloque, etiquetas, animaciones) está en src/templates/pages/. «title» da el nombre que ve quien edita (p. ej. en el gestor de contenidos).",
+  "definitions": {
+    "heading": {
+      "type": "object",
+      "title": "Encabezado",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "title": "Título",
+          "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+        },
+        "subtitle": {
+          "type": "string",
+          "title": "Subtítulo",
+          "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "title": "Texto",
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string",
+          "title": "Texto",
+          "description": "Párrafos en HTML (<p>, <ul>, <a>…)."
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "title": "Cabecera",
+      "additionalProperties": false,
+      "properties": {
+        "eyebrow": {
+          "type": "object",
+          "title": "Antetítulo",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "title": "Antetítulo",
+              "description": "Texto pequeño sobre el título."
+            }
+          }
+        },
+        "title": {
+          "type": "string",
+          "title": "Título",
+          "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+        },
+        "subtitle": {
+          "type": "string",
+          "title": "Subtítulo",
+          "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+        },
+        "intro": {
+          "type": "object",
+          "title": "Introducción",
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "type": "string",
+              "title": "Introducción",
+              "description": "Párrafos en HTML."
+            }
+          }
+        },
+        "button": {
+          "type": "object",
+          "title": "Botón",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string",
+              "title": "Texto del botón"
+            },
+            "url": {
+              "type": "string",
+              "title": "Enlace del botón"
+            }
+          }
+        }
+      }
+    },
+    "tabs": {
+      "type": "object",
+      "title": "Pestañas",
+      "additionalProperties": false,
+      "properties": {
+        "tabs": {
+          "type": "array",
+          "title": "Nombres de las pestañas",
+          "description": "En el mismo orden que su contenido.",
+          "items": {
+            "type": "string",
+            "title": "Pestaña"
+          }
+        },
+        "panels": {
+          "type": "array",
+          "title": "Contenido de las pestañas",
+          "items": {
+            "type": "object",
+            "title": "Pestaña",
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string",
+                "title": "Texto",
+                "description": "Párrafos en HTML."
+              },
+              "body2": {
+                "type": "string",
+                "title": "Texto (segundo bloque)",
+                "description": "Párrafos en HTML."
+              },
+              "capacities": {
+                "type": "object",
+                "title": "Capacidades",
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "title": "Capacidades",
+                    "description": "Párrafos en HTML."
+                  }
+                }
+              },
+              "priorKnowledge": {
+                "type": "object",
+                "title": "Conocimientos previos",
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "title": "Conocimientos previos",
+                    "description": "Párrafos en HTML."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "type": "string",
+      "title": "Imagen"
+    },
+    "imageAlt": {
+      "type": "string",
+      "title": "Texto alternativo de la imagen",
+      "description": "Describe la imagen para quien no la ve."
+    },
+    "home": {
+      "type": "object",
+      "title": "Portada",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "type": "object",
+          "title": "Portada (vídeo)",
+          "description": "Se muestra en escritorio y en móvil con los mismos textos.",
+          "additionalProperties": false,
+          "properties": {
+            "researchLines": {
+              "type": "array",
+              "title": "Líneas de investigación (botones)",
+              "items": {
+                "type": "object",
+                "title": "Línea",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "title": "Título del botón",
+                    "description": "Incluye el número (p. ej. «1. …»). <br> parte la línea."
+                  },
+                  "subtitle": {
+                    "type": "string",
+                    "title": "Temas de la línea",
+                    "description": "Uno por línea, separados por <br>. También se muestran en la sección de pestañas «líneas de investigación»."
+                  }
+                }
+              }
+            },
+            "programme": {
+              "type": "object",
+              "title": "Nombre del programa",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "title": "Primera línea"
+                },
+                "subtitle": {
+                  "type": "string",
+                  "title": "Segunda línea",
+                  "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                }
+              }
+            },
+            "intro": {
+              "type": "object",
+              "title": "Presentación",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "title": "Título (opcional)"
+                },
+                "subtitle": {
+                  "type": "string",
+                  "title": "Texto",
+                  "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                }
+              }
+            },
+            "places": {
+              "type": "object",
+              "title": "Plazas",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "title": "Número"
+                },
+                "subtitle": {
+                  "type": "string",
+                  "title": "Texto",
+                  "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                }
+              }
+            },
+            "video": {
+              "type": "string",
+              "title": "Vídeo de fondo"
+            },
+            "videoPoster": {
+              "type": "string",
+              "title": "Imagen de fondo",
+              "description": "Se ve mientras carga el vídeo y en móvil."
+            }
+          }
+        },
+        "researchTabs": {
+          "type": "object",
+          "title": "Sección «líneas de investigación»",
+          "additionalProperties": false,
+          "properties": {
+            "heading": {
+              "$ref": "#/definitions/heading"
+            },
+            "tabs": {
+              "type": "array",
+              "title": "Nombres de las pestañas",
+              "items": {
+                "type": "string",
+                "title": "Pestaña"
+              }
+            },
+            "lines": {
+              "type": "array",
+              "title": "Títulos en las pestañas",
+              "description": "Los temas de cada línea se editan en «Portada (vídeo) › Líneas de investigación».",
+              "items": {
+                "type": "object",
+                "title": "Línea",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "title": "Título",
+                    "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "researchIntro": {
+          "type": "object",
+          "title": "Sección de investigación (con foto)",
+          "additionalProperties": false,
+          "properties": {
+            "heading": {
+              "$ref": "#/definitions/heading"
+            },
+            "image": {
+              "$ref": "#/definitions/image"
+            },
+            "imageAlt": {
+              "$ref": "#/definitions/imageAlt"
+            },
+            "text": {
+              "type": "object",
+              "title": "Texto",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "title": "Título (opcional)"
+                },
+                "subtitle": {
+                  "type": "string",
+                  "title": "Texto",
+                  "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                }
+              }
+            }
+          }
+        },
+        "purpose": {
+          "type": "object",
+          "title": "Finalidad del programa",
+          "additionalProperties": false,
+          "properties": {
+            "heading": {
+              "$ref": "#/definitions/heading"
+            },
+            "items": {
+              "type": "array",
+              "title": "Puntos",
+              "items": {
+                "type": "object",
+                "title": "Punto",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "title": "Título",
+                    "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                  },
+                  "text": {
+                    "type": "string",
+                    "title": "Texto",
+                    "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "strengths": {
+          "type": "object",
+          "title": "Fortalezas",
+          "additionalProperties": false,
+          "properties": {
+            "heading": {
+              "$ref": "#/definitions/heading"
+            },
+            "items": {
+              "type": "array",
+              "title": "Tarjetas",
+              "items": {
+                "type": "object",
+                "title": "Fortaleza",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "title": "Título",
+                    "description": "Comienzo de la frase, en grande. Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                  },
+                  "description": {
+                    "type": "string",
+                    "title": "Descripción",
+                    "description": "Continúa el título. Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "history": {
+          "type": "object",
+          "title": "Historia",
+          "additionalProperties": false,
+          "properties": {
+            "heading": {
+              "$ref": "#/definitions/heading"
+            },
+            "body": {
+              "type": "string",
+              "title": "Texto",
+              "description": "Párrafos en HTML."
+            }
+          }
+        }
+      }
+    },
+    "acceso": {
+      "type": "object",
+      "title": "Acceso y admisión",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "$ref": "#/definitions/hero"
+        },
+        "steps": {
+          "type": "array",
+          "title": "Pasos del proceso",
+          "description": "Se muestran en escritorio y en móvil con los mismos textos.",
+          "items": {
+            "type": "object",
+            "title": "Paso",
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "title": "Título"
+              },
+              "subtitle": {
+                "type": "string",
+                "title": "Subtítulo"
+              },
+              "body": {
+                "type": "string",
+                "title": "Texto",
+                "description": "Se muestra bajo el paso. Párrafos en HTML."
+              }
+            }
+          }
+        },
+        "details": {
+          "$ref": "#/definitions/tabs",
+          "title": "Detalle por perfil de ingreso"
+        }
+      }
+    },
+    "apoyo": {
+      "type": "object",
+      "title": "Apoyo",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "$ref": "#/definitions/hero"
+        },
+        "sections": {
+          "$ref": "#/definitions/tabs",
+          "title": "Secciones"
+        }
+      }
+    },
+    "comisiones": {
+      "type": "object",
+      "title": "Comisiones",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "$ref": "#/definitions/hero"
+        },
+        "main": {
+          "$ref": "#/definitions/body",
+          "title": "Contenido"
+        }
+      }
+    },
+    "contacto": {
+      "type": "object",
+      "title": "Contacto",
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "type": "object",
+          "title": "Encabezado",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "title": "Título",
+              "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+            }
+          }
+        },
+        "directions": {
+          "type": "object",
+          "title": "Cómo llegar",
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "type": "string",
+              "title": "Texto",
+              "description": "Párrafos en HTML."
+            },
+            "image": {
+              "$ref": "#/definitions/image"
+            },
+            "imageAlt": {
+              "$ref": "#/definitions/imageAlt"
+            }
+          }
+        },
+        "contacts": {
+          "type": "array",
+          "title": "Bloques de contacto",
+          "items": {
+            "type": "object",
+            "title": "Contacto",
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string",
+                "title": "Texto",
+                "description": "Párrafos en HTML."
+              }
+            }
+          }
+        }
+      }
+    },
+    "formacion": {
+      "type": "object",
+      "title": "Formación",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "$ref": "#/definitions/hero"
+        },
+        "intro": {
+          "$ref": "#/definitions/body",
+          "title": "Introducción"
+        },
+        "schedule": {
+          "type": "object",
+          "title": "Calendario de actividades",
+          "additionalProperties": false,
+          "properties": {
+            "intro": {
+              "type": "string",
+              "title": "Introducción",
+              "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+            },
+            "tableId": {
+              "type": "integer",
+              "title": "Identificador de la tabla",
+              "readOnly": true,
+              "description": "Lo usa el diseño de la tabla; no cambiar."
+            },
+            "columns": {
+              "type": "array",
+              "title": "Columnas",
+              "items": {
+                "type": "string",
+                "title": "Columna"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "title": "Filas",
+              "items": {
+                "type": "array",
+                "title": "Fila",
+                "items": {
+                  "type": "string",
+                  "title": "Celda",
+                  "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "informacion": {
+      "type": "object",
+      "title": "Información",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "$ref": "#/definitions/hero"
+        },
+        "resources": {
+          "$ref": "#/definitions/tabs",
+          "title": "Recursos"
+        }
+      }
+    },
+    "investigacion": {
+      "type": "object",
+      "title": "Investigación",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "$ref": "#/definitions/hero"
+        }
+      }
+    },
+    "objetivos": {
+      "type": "object",
+      "title": "Objetivos",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "$ref": "#/definitions/hero"
+        },
+        "objectives": {
+          "type": "object",
+          "title": "Objetivos",
+          "additionalProperties": false,
+          "properties": {
+            "heading": {
+              "$ref": "#/definitions/heading"
+            },
+            "items": {
+              "type": "array",
+              "title": "Objetivos",
+              "items": {
+                "type": "object",
+                "title": "Objetivo",
+                "additionalProperties": false,
+                "properties": {
+                  "image": {
+                    "$ref": "#/definitions/image"
+                  },
+                  "imageAlt": {
+                    "$ref": "#/definitions/imageAlt"
+                  },
+                  "title": {
+                    "type": "string",
+                    "title": "Título",
+                    "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                  },
+                  "description": {
+                    "type": "string",
+                    "title": "Descripción",
+                    "description": "Admite HTML sencillo: <strong>, <em>, <a href=\"…\">, <br>."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "competences": {
+          "$ref": "#/definitions/tabs",
+          "title": "Competencias"
+        }
+      }
+    },
+    "tesis": {
+      "type": "object",
+      "title": "Tesis",
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "$ref": "#/definitions/hero"
+        },
+        "steps": {
+          "$ref": "#/definitions/tabs",
+          "title": "Pasos"
+        }
+      }
+    }
+  }
+}

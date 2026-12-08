@@ -16,3 +16,20 @@ tests/visual/output/
 # live-site screenshots (~245 MB): kept locally, regenerate with `npm run baseline`;
 # index.json (what was captured) is versioned
 tests/reference/*.png
+
+# other build/test outputs, logs, editor and OS files, local secrets
+dist-*/
+build/
+_site/
+reports/
+blob-report/
+coverage/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.env
+.env.*

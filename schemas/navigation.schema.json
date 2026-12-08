@@ -1,43 +1,136 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "navigation.schema.json",
-  "title": "Navigation",
+  "title": "Menús",
   "description": "Main menu per language (header, sticky header, mobile drawer and footer): data/navigation.json",
   "type": "object",
   "minProperties": 1,
-  "additionalProperties": { "$ref": "#/definitions/menu" },
+  "additionalProperties": {
+    "$ref": "#/definitions/menu"
+  },
   "definitions": {
     "item": {
       "type": "object",
-      "required": ["id", "label"],
+      "required": [
+        "id",
+        "label"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "integer", "description": "Original WordPress menu item id (CSS class menu-item-N). Any unique number for new items." },
-        "label": { "type": "string", "minLength": 1 },
-        "page": { "type": "string", "description": "Key of a page (file name in data/<lang>/pages/)." },
-        "url": { "type": "string", "description": "External or custom link (instead of page)." },
-        "children": { "type": "array", "items": { "$ref": "#/definitions/item" } }
-      }
+        "id": {
+          "type": "integer",
+          "description": "Original WordPress menu item id (CSS class menu-item-N). Any unique number for new items.",
+          "title": "Identificador",
+          "readOnly": true
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Texto"
+        },
+        "page": {
+          "type": "string",
+          "description": "Clave de la página (nombre del archivo en data/<idioma>/pages/, sin .json).",
+          "title": "Página enlazada"
+        },
+        "url": {
+          "type": "string",
+          "description": "External or custom link (instead of page).",
+          "title": "Enlace externo"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/item",
+            "title": "Elemento del submenú"
+          },
+          "title": "Submenú"
+        }
+      },
+      "title": "Elemento del menú"
     },
     "menu": {
       "type": "object",
-      "required": ["ariaLabel", "footerTitle", "footerWidgetId", "footerMenuSlug", "items", "languageSwitcher"],
+      "required": [
+        "ariaLabel",
+        "footerTitle",
+        "footerWidgetId",
+        "footerMenuSlug",
+        "items",
+        "languageSwitcher"
+      ],
       "properties": {
-        "ariaLabel": { "type": "string" },
-        "footerTitle": { "type": "string" },
-        "footerWidgetId": { "type": "string" },
-        "footerMenuSlug": { "type": "string" },
-        "submenuToggleLabel": { "type": "string" },
-        "submenuButtonLabel": { "type": "string" },
-        "mobileToggleLabel": { "type": "string" },
-        "closeLabel": { "type": "string" },
-        "skipLinkLabel": { "type": "string" },
-        "scrollTopLabel": { "type": "string" },
-        "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/item" } },
+        "ariaLabel": {
+          "type": "string",
+          "title": "Nombre del menú (accesibilidad)"
+        },
+        "footerTitle": {
+          "type": "string",
+          "title": "Título del menú en el pie"
+        },
+        "footerWidgetId": {
+          "type": "string",
+          "title": "Identificador del bloque del pie",
+          "readOnly": true
+        },
+        "footerMenuSlug": {
+          "type": "string",
+          "title": "Identificador del menú en el pie",
+          "readOnly": true
+        },
+        "submenuToggleLabel": {
+          "type": "string",
+          "title": "Botón de abrir submenú (accesibilidad)"
+        },
+        "submenuButtonLabel": {
+          "type": "string",
+          "title": "Botón de submenú (accesibilidad)"
+        },
+        "mobileToggleLabel": {
+          "type": "string",
+          "title": "Botón del menú en móvil (accesibilidad)"
+        },
+        "closeLabel": {
+          "type": "string",
+          "title": "Botón de cerrar el menú (accesibilidad)"
+        },
+        "skipLinkLabel": {
+          "type": "string",
+          "title": "Enlace «ir al contenido» (accesibilidad)"
+        },
+        "scrollTopLabel": {
+          "type": "string",
+          "title": "Botón «volver arriba» (accesibilidad)"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/item",
+            "title": "Elemento"
+          },
+          "title": "Elementos del menú"
+        },
         "languageSwitcher": {
           "type": "object",
-          "required": ["id", "language", "termId"],
-          "properties": { "id": { "type": "string" }, "language": { "type": "string" }, "termId": { "type": "integer" } }
+          "required": [
+            "id",
+            "language",
+            "termId"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "language": {
+              "type": "string"
+            },
+            "termId": {
+              "type": "integer"
+            }
+          },
+          "title": "Selector de idioma",
+          "readOnly": true
         }
       }
     }

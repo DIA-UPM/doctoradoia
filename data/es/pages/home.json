@@ -53,20 +53,6 @@
       "video": "/assets/video/Video-portada-Doctorado-bola-4.mp4",
       "videoPoster": "/assets/images/portada-doctorado-movil-scaled.jpg"
     },
-    "heroMobile": {
-      "programme": {
-        "title": "DOCTORADO EN",
-        "subtitle": "INTELIGENCIA<br>ARTIFICIAL"
-      },
-      "places": {
-        "title": "15",
-        "subtitle": "PLAZAS<br> (por curso académico)"
-      },
-      "intro": {
-        "title": "",
-        "subtitle": "El Programa de Doctorado en Inteligencia Artificial (PDIA) por la <mark style=\"background-color:rgba(0, 0, 0, 0);color:#bdd4ff\" class=\"has-inline-color\"><a href=\"http://www.upm.es/\" target=\"_blank\" rel=\"noreferrer noopener\">Universidad Politécnica de Madrid (UPM)</a>,</mark> forma parte de la oferta de Postgrado de la <a href=\"https://www.fi.upm.es/\" target=\"_blank\" rel=\"noreferrer noopener\">Escuela Técnica Superior de Ingenieros Informáticos de la UPM</a>."
-      }
-    },
     "researchTabs": {
       "heading": {
         "title": "5 líneas de investigación"
@@ -80,24 +66,19 @@
       ],
       "lines": [
         {
-          "title": "Aplicaciones de la Inteligencia Artificial",
-          "subtitle": "Informática médica<br>Bioinformática<br>Hidroinformática<br>Neurociencia<br>Web Semántica<br>Internet del Futuro<br>Nanoinformática"
+          "title": "Aplicaciones de la Inteligencia Artificial"
         },
         {
-          "title": "Computación Natural",
-          "subtitle": "Computación Natural<br>Computación bio-inspirada<br>Computación Evolutiva<br>Biología Sintética<br>Ingeniería de sistemas biológicos<br>Biología de sistemas<br>Computación biomolecular<br>Computación con ADN<br>Programación celular"
+          "title": "Computación Natural"
         },
         {
-          "title": "Percepción, Manipulación y Comunicación",
-          "subtitle": "Interacción hombre-máquina<br>Robótica móvil, sistemas multi-robot y multi-componente<br>Control avanzado<br>Modelos cognitivos y bioinspirados<br>Procesamiento de imágenes y visión por computador<br>Recursos lingüísticos<br>Traducción automática<br>Recuperación y extracción de información<br>Ingeniería Lingüística<br>Sistemas pregunta-respuesta"
+          "title": "Percepción, Manipulación y Comunicación"
         },
         {
-          "title": "Inteligencia Computacional<br>Artificial",
-          "subtitle": "Aprendizaje automático<br>Redes Bayesianas<br>Teoría de la decisión<br>Optimización multiobjetivo<br>Selección de variables<br>Heurísticos de optimización<br>Algoritmos de estimación de distribuciones"
+          "title": "Inteligencia Computacional<br>Artificial"
         },
         {
-          "title": "Representación del Conocimiento y Razonamiento",
-          "subtitle": "Ingeniería ontológica<br>Web semántica<br>Datos enlazados<br>Multilingüismo<br>Modelos lógicos<br>Lógica descriptiva<br>Extensiones de la lógica clásica<br>Programación lógica<br>Integración de datos<br>Representación de contenido. Contextos de aplicación.<br>Agentes y sistemas multiagentes<br>Lógica borrosa<br>Razonamiento de sentido común<br>Razonamiento cualitativo<br>Razonamiento probabilístico<br>Razonamiento basado en modelos<br>Razonamiento no monótono"
+          "title": "Representación del Conocimiento y Razonamiento"
         }
       ]
     },

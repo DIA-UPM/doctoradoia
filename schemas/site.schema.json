@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "site.schema.json",
-  "title": "Site",
+  "title": "Ajustes generales",
   "description": "Global settings: languages, site name, header and footer: data/site.json",
   "type": "object",
   "required": [
@@ -18,10 +18,14 @@
       "type": "string",
       "format": "uri",
       "pattern": "^https?://[^/]+$",
-      "description": "Public origin without trailing slash (used for OpenGraph, hreflang and sitemaps)."
+      "description": "Public origin without trailing slash (used for OpenGraph, hreflang and sitemaps).",
+      "title": "Dirección pública de la web",
+      "readOnly": true
     },
     "defaultLanguage": {
-      "type": "string"
+      "type": "string",
+      "title": "Idioma principal",
+      "readOnly": true
     },
     "languages": {
       "type": "array",
@@ -40,45 +44,57 @@
         "properties": {
           "code": {
             "type": "string",
-            "pattern": "^[a-z]{2}$"
+            "pattern": "^[a-z]{2}$",
+            "readOnly": true
           },
           "locale": {
-            "type": "string"
+            "type": "string",
+            "readOnly": true
           },
           "htmlLang": {
-            "type": "string"
+            "type": "string",
+            "readOnly": true
           },
           "hreflang": {
-            "type": "string"
+            "type": "string",
+            "readOnly": true
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "title": "Nombre"
           },
           "flag": {
-            "type": "string"
+            "type": "string",
+            "title": "Bandera"
           },
           "pathPrefix": {
             "type": "string",
             "pattern": "^/([a-z0-9_-]+/)*$",
-            "description": "URL prefix of the language (\"/\" for Spanish, \"/language/en/\" for English). The 404 page of the language is written there."
+            "description": "URL prefix of the language (\"/\" for Spanish, \"/language/en/\" for English). The 404 page of the language is written there.",
+            "readOnly": true
           }
-        }
-      }
+        },
+        "title": "Idioma"
+      },
+      "title": "Idiomas"
     },
     "siteName": {
       "type": "object",
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "title": "Nombre del sitio"
     },
     "siteDescription": {
       "type": "object",
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "title": "Descripción del sitio"
     },
     "favicon": {
-      "type": "string"
+      "type": "string",
+      "title": "Icono del sitio (favicon)"
     },
     "header": {
       "type": "object",
@@ -88,15 +104,18 @@
       ],
       "properties": {
         "logo": {
-          "type": "string"
+          "type": "string",
+          "title": "Logotipo"
         },
         "programmeTitle": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
-          }
+          },
+          "title": "Nombre del programa (junto al logotipo)"
         }
-      }
+      },
+      "title": "Cabecera"
     },
     "footer": {
       "type": "object",
@@ -108,7 +127,8 @@
       ],
       "properties": {
         "logo": {
-          "type": "string"
+          "type": "string",
+          "title": "Logotipo"
         },
         "campusLogo": {
           "type": "object",
@@ -118,12 +138,15 @@
           ],
           "properties": {
             "src": {
-              "type": "string"
+              "type": "string",
+              "title": "Imagen"
             },
             "alt": {
-              "type": "string"
+              "type": "string",
+              "title": "Texto alternativo"
             }
-          }
+          },
+          "title": "Logotipo del campus"
         },
         "address": {
           "type": "object",
@@ -132,24 +155,29 @@
             "items": {
               "type": "string"
             }
-          }
+          },
+          "title": "Dirección postal",
+          "description": "Una línea por elemento."
         },
         "mapEmbedUrl": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "title": "Mapa (URL para insertar de Google Maps)"
         },
         "mapTitle": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
-          }
+          },
+          "title": "Título del mapa (accesibilidad)"
         },
         "copyright": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
           },
-          "description": "{year} is replaced by the current year at build time."
+          "description": "{year} se sustituye por el año actual.",
+          "title": "Copyright"
         },
         "poweredBy": {
           "type": "object",
@@ -159,15 +187,19 @@
           ],
           "properties": {
             "label": {
-              "type": "string"
+              "type": "string",
+              "title": "Texto"
             },
             "url": {
               "type": "string",
-              "format": "uri"
+              "format": "uri",
+              "title": "Enlace"
             }
-          }
+          },
+          "title": "Crédito del diseño"
         }
-      }
+      },
+      "title": "Pie de página"
     }
   }
 }

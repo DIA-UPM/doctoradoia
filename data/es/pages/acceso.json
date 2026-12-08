@@ -45,33 +45,6 @@
         "body": "<p class=\"has-white-color has-text-color\" style=\"margin-top:var(--wp--preset--spacing--30);margin-right:0rem;margin-bottom:var(--wp--preset--spacing--30);margin-left:0rem;font-size:13px;line-height:1.3\">En caso de ser admitidos, los estudiantes pueden encontrar en la página web de la UPM el <strong><a href=\"https://www.upm.es/Estudiantes/Estudios_Titulaciones/Estudios_Doctorado/informacion\" target=\"_blank\" rel=\"noreferrer noopener\">procedimiento de matrícula</a></strong></p>"
       }
     ],
-    "stepsMobile": [
-      {
-        "title": "Cumplir con los requisitos de acceso",
-        "subtitle": "",
-        "body": "<p class=\"has-white-color has-text-color\" style=\"padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);font-size:13px;line-height:1.3\">Los requisitos de acceso se pueden encontrar en este <a href=\"https://www.upm.es/sfs/Rectorado/Vicerrectorado%20de%20Doctorado%20y%20Postgrado/Negociados%20de%20Doctorado%20y%20Postgrado/Admision/Requisitos%20acceso%20al%20doctorado%20RD992011.pdf\" target=\"_blank\" rel=\"noreferrer noopener\">enlace.</a><strong><mark class=\"has-inline-color has-ast-global-color-0-color\">..</mark></strong> Más información acerca de los períodos de preinscripción a los Programas Doctorado de la UPM <strong>se puede encontrar </strong><a href=\"https://www.upm.es/Estudiantes/Estudios_Titulaciones/Estudios_Doctorado/informacion\" target=\"_blank\" rel=\"noreferrer noopener\">aquí</a></p>"
-      },
-      {
-        "title": "Preinscripción",
-        "subtitle": "Realizar la inscripción previa online",
-        "body": "<p class=\"has-white-color has-text-color\" style=\"margin-top:var(--wp--preset--spacing--30);margin-right:0rem;margin-bottom:var(--wp--preset--spacing--30);margin-left:0rem;font-size:13px;line-height:1.3\">Realizar la inscripción previa a través del sistema <a href=\"http://upm.es/helios\" target=\"_blank\" rel=\"noreferrer noopener\"><strong>HELIOS</strong></a><br>Los alumnos solicitantes entregarán, a través de la plataforma, toda la información requerida para evaluar si cumple las <a href=\"https://www.upm.es/sfs/Rectorado/Vicerrectorado%20de%20Doctorado%20y%20Postgrado/Negociados%20de%20Doctorado%20y%20Postgrado/Admision/Requisitos%20acceso%20al%20doctorado%20RD992011.pdf\" target=\"_blank\" rel=\"noreferrer noopener\">condiciones de acceso</a></p>"
-      },
-      {
-        "title": "Acceso",
-        "subtitle": "Evaluación del cumplimiento de los requisitos",
-        "body": "<p class=\"has-white-color has-text-color\" style=\"margin-top:var(--wp--preset--spacing--30);margin-right:0rem;margin-bottom:var(--wp--preset--spacing--30);margin-left:0rem;font-size:13px;line-height:1.3\">Tras la preinscripción, se realiza una evaluación del cumplimiento de los requisitos de acceso</p>"
-      },
-      {
-        "title": "Admisión",
-        "subtitle": "Verificado que se cumplen los criterios",
-        "body": "<p class=\"has-white-color has-text-color\" style=\"margin-top:var(--wp--preset--spacing--30);margin-right:0rem;margin-bottom:var(--wp--preset--spacing--30);margin-left:0rem;font-size:13px;line-height:1.3\">Una vez que se ha verificado que se cumplen los criterios de acceso y las condiciones generales de admisión de la UPM, la Comisión Académica del Programa de Doctorado se ocupará de realizar la admisión al mismo.</p>"
-      },
-      {
-        "title": "Matrícula",
-        "subtitle": "Los estudiantes admitidos pueden matricularse",
-        "body": "<p class=\"has-white-color has-text-color\" style=\"margin-top:var(--wp--preset--spacing--30);margin-right:0rem;margin-bottom:var(--wp--preset--spacing--30);margin-left:0rem;font-size:13px;line-height:1.3\">En caso de ser admitidos, los estudiantes pueden encontrar en la página web de la UPM el <strong><a href=\"https://www.upm.es/Estudiantes/Estudios_Titulaciones/Estudios_Doctorado/informacion\" target=\"_blank\" rel=\"noreferrer noopener\">procedimiento de matrícula</a></strong></p>"
-      }
-    ],
     "details": {
       "tabs": [
         "Perfil de ingreso <br>recomendado",

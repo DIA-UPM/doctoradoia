@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "page.schema.json",
-  "title": "Page",
+  "title": "Página",
   "description": "One page in one language: data/<lang>/pages/<key>.json. The file name (<key>) links the translations of a page and selects the template src/templates/pages/<key>[.<lang>].njk.",
   "type": "object",
   "required": [
@@ -15,33 +15,46 @@
     "path": {
       "type": "string",
       "pattern": "^/([a-z0-9_-]+/)*$",
-      "description": "Public URL path of the page (same as on the original site), with trailing slash."
+      "description": "Public URL path of the page (same as on the original site), with trailing slash.",
+      "title": "Dirección (URL)",
+      "readOnly": true
     },
     "sourceUrl": {
       "type": "string",
       "format": "uri",
-      "description": "URL of the page on the original WordPress site (informative)."
+      "description": "URL of the page on the original WordPress site (informative).",
+      "title": "URL en el WordPress original",
+      "readOnly": true
     },
     "wordpressId": {
       "type": "integer",
       "minimum": 1,
-      "description": "Original WordPress post id. Kept because the theme CSS uses it (body class page-id-N, article id post-N). Do not change it for migrated pages; use any unused number for new pages."
+      "description": "Original WordPress post id. Kept because the theme CSS uses it (body class page-id-N, article id post-N). Do not change it for migrated pages; use any unused number for new pages.",
+      "title": "Identificador de WordPress",
+      "readOnly": true
     },
     "isHome": {
       "type": "boolean",
-      "description": "true for the home page of the language."
+      "description": "true for the home page of the language.",
+      "title": "Es la portada",
+      "readOnly": true
     },
     "bodyClass": {
       "type": "string",
-      "description": "Extra CSS classes for <body> (rarely needed)."
+      "description": "Extra CSS classes for <body> (rarely needed).",
+      "title": "Clases CSS del <body>",
+      "readOnly": true
     },
     "template": {
       "type": "string",
-      "description": "Optional template path relative to src/templates (default: pages/<key>.<lang>.njk or pages/<key>.njk)."
+      "description": "Optional template path relative to src/templates (default: pages/<key>.<lang>.njk or pages/<key>.njk).",
+      "title": "Plantilla",
+      "readOnly": true
     },
     "entryTitle": {
       "type": "string",
-      "description": "Visible WordPress page title (<h1 class=entry-title>) shown above the content. Only the contact page used it on the original site."
+      "description": "Título grande (<h1>) sobre el contenido. En la web original solo lo usaba la página de contacto.",
+      "title": "Título visible sobre el contenido"
     },
     "meta": {
       "type": "object",
@@ -53,24 +66,33 @@
         "title": {
           "type": "string",
           "minLength": 1,
-          "description": "<title> and og:title."
+          "description": "Se ve en la pestaña del navegador, en los buscadores y al compartir (<title> y og:title).",
+          "title": "Título de la página"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "title": "Descripción",
+          "description": "Resumen para buscadores y al compartir."
         },
         "robots": {
           "type": "string",
-          "description": "Content of <meta name=robots>, e.g. 'noindex, nofollow' (as on the original site)."
+          "description": "Content of <meta name=robots>, e.g. 'noindex, nofollow' (as on the original site).",
+          "title": "Indexación (robots)",
+          "readOnly": true
         },
         "canonical": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "URL canónica",
+          "readOnly": true
         },
         "ogType": {
           "type": "string",
           "enum": [
             "website",
             "article"
-          ]
+          ],
+          "title": "Tipo de contenido (og:type)",
+          "readOnly": true
         },
         "ogImage": {
           "type": "object",
@@ -79,36 +101,48 @@
           ],
           "properties": {
             "src": {
-              "type": "string"
+              "type": "string",
+              "title": "Imagen"
             },
             "width": {
-              "type": "integer"
+              "type": "integer",
+              "readOnly": true
             },
             "height": {
-              "type": "integer"
+              "type": "integer",
+              "readOnly": true
             },
             "type": {
-              "type": "string"
+              "type": "string",
+              "readOnly": true
             }
-          }
+          },
+          "title": "Imagen al compartir"
         },
         "published": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "title": "Fecha de publicación",
+          "readOnly": true
         },
         "modified": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "title": "Fecha de modificación",
+          "readOnly": true
         },
         "breadcrumb": {
           "type": "string",
-          "description": "Name of the page in the breadcrumb structured data."
+          "description": "Nombre de la página en la ruta de navegación que leen los buscadores (datos estructurados).",
+          "title": "Nombre en la miga de pan"
         }
-      }
+      },
+      "title": "Datos para buscadores y redes"
     },
     "content": {
       "type": "object",
-      "description": "Page texts. The fields depend on the page template (see docs/content-model.md)."
+      "title": "Contenido",
+      "description": "Textos de la página. Sus campos dependen de la página: se describen en page-content.schema.json (definitions/<clave>) y se validan con él."
     }
   }
 }

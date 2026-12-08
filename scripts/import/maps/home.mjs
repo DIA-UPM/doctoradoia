@@ -1,3 +1,5 @@
+// NOTE: historical import map. After the import the mobile copies (heroMobile / stepsMobile /
+// researchTabs.lines[].subtitle) were merged into the desktop texts; see docs/content-model.md.
 // Readable JSON field names for the homepage blocks (Essential Blocks id -> content path).
 export default {
   // background video of the hero (was configured in the Video Background plugin)

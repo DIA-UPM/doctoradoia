@@ -1,34 +1,103 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "system.schema.json",
-  "title": "System pages",
+  "title": "Páginas de sistema",
   "description": "Texts of the 404 page and of the search results: data/<lang>/system.json",
   "type": "object",
-  "required": ["notFound", "searchForm", "searchResults"],
+  "required": [
+    "notFound",
+    "searchForm",
+    "searchResults"
+  ],
   "properties": {
-    "description": { "type": "string" },
+    "description": {
+      "type": "string",
+      "title": "Descripción interna",
+      "readOnly": true
+    },
     "notFound": {
       "type": "object",
-      "required": ["title", "heading", "text"],
+      "required": [
+        "title",
+        "heading",
+        "text"
+      ],
       "additionalProperties": false,
-      "properties": { "title": { "type": "string" }, "heading": { "type": "string" }, "text": { "type": "string" } }
+      "properties": {
+        "title": {
+          "type": "string",
+          "title": "Título de la pestaña"
+        },
+        "heading": {
+          "type": "string",
+          "title": "Encabezado"
+        },
+        "text": {
+          "type": "string",
+          "title": "Texto"
+        }
+      },
+      "title": "Página no encontrada (404)"
     },
     "searchForm": {
       "type": "object",
-      "required": ["label", "placeholder", "button", "buttonLabel"],
+      "required": [
+        "label",
+        "placeholder",
+        "button",
+        "buttonLabel"
+      ],
       "additionalProperties": false,
-      "properties": { "label": { "type": "string" }, "placeholder": { "type": "string" }, "button": { "type": "string" }, "buttonLabel": { "type": "string" } }
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Etiqueta"
+        },
+        "placeholder": {
+          "type": "string",
+          "title": "Texto de ejemplo en la caja"
+        },
+        "button": {
+          "type": "string",
+          "title": "Texto del botón"
+        },
+        "buttonLabel": {
+          "type": "string",
+          "title": "Descripción del botón (accesibilidad)"
+        }
+      },
+      "title": "Formulario de búsqueda"
     },
     "searchResults": {
       "type": "object",
-      "required": ["title", "heading", "readMore", "noResults"],
+      "required": [
+        "title",
+        "heading",
+        "readMore",
+        "noResults"
+      ],
       "additionalProperties": false,
       "properties": {
-        "title": { "type": "string", "pattern": "\\{query\\}", "description": "Document title; {query} is replaced by the searched words." },
-        "heading": { "type": "string" },
-        "readMore": { "type": "string" },
-        "noResults": { "type": "string" }
-      }
+        "title": {
+          "type": "string",
+          "pattern": "\\{query\\}",
+          "description": "{query} se sustituye por lo buscado.",
+          "title": "Título de la pestaña"
+        },
+        "heading": {
+          "type": "string",
+          "title": "Encabezado"
+        },
+        "readMore": {
+          "type": "string",
+          "title": "Enlace «leer más»"
+        },
+        "noResults": {
+          "type": "string",
+          "title": "Texto si no hay resultados"
+        }
+      },
+      "title": "Resultados de búsqueda"
     }
   }
 }

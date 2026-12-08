@@ -48,24 +48,10 @@
       },
       "places": {
         "title": "15",
-        "subtitle": "PLAZAS<br> (por curso académico)"
+        "subtitle": "PLACES<br> (by academic year)"
       },
       "video": "/assets/video/Video-portada-Doctorado-bola-4.mp4",
       "videoPoster": ""
-    },
-    "heroMobile": {
-      "programme": {
-        "title": "PhD PROGRAMME IN",
-        "subtitle": "ARTIFICIAL<br>INTELLIGENCE"
-      },
-      "places": {
-        "title": "15",
-        "subtitle": "PLACES<br> (by academic year)"
-      },
-      "intro": {
-        "title": "",
-        "subtitle": "The PhD Programme in Artificial Intelligence (PDIA) of the <a href=\"https://www.upm.es/\" data-type=\"link\" data-id=\"https://www.upm.es/\">Universidad Politécnica de Madrid (UPM)</a> is part of the Postgraduate offer of the <a href=\"https://www.fi.upm.es/\" data-type=\"link\" data-id=\"https://www.fi.upm.es/\">Escuela Técnica Superior de Ingenieros Informáticos of the UPM.</a>"
-      }
     },
     "researchTabs": {
       "heading": {
@@ -80,24 +66,19 @@
       ],
       "lines": [
         {
-          "title": "Applications of Artificial Intelligence",
-          "subtitle": "Medical Informatics<br>Bioinformatics<br>Hydroinformatics<br>Neuroscience<br>Semantic Web.<br>Internet of the Future<br>Nanocomputing"
+          "title": "Applications of Artificial Intelligence"
         },
         {
-          "title": "<strong>Natural Computing</strong>",
-          "subtitle": "Natural Computing<br>Bio-inspired Computing<br>Evolutionary Computation<br>Synthetic Biology<br>Biological Systems Engineering<br>Systems Biology<br>Biomolecular Computing<br>DNA Computing<br>Cellular Programming"
+          "title": "<strong>Natural Computing</strong>"
         },
         {
-          "title": "<strong>Perception, Manipulation y Communication</strong>",
-          "subtitle": "Human-machine Interaction<br>Mobile Robotics, Multi-robot And Multi-component Systems<br>Advanced Control<br>Cognitive And Bio-inspired Models<br>Digital Image Processing And Computer Vision<br>Language Resources<br>Machine Translation<br>Information Retrieval And Extraction<br>Language Engineering<br>Question-answering system"
+          "title": "<strong>Perception, Manipulation y Communication</strong>"
         },
         {
-          "title": "<strong>Computational Intelligence</strong>",
-          "subtitle": "Machine Learning <br>Bayesian Networks <br>Decision Theory <br>Multiobjective Optimization <br>Feature selection<br> Heuristic Optimization Methods <br>Estimation Of Distribution Algorithms"
+          "title": "<strong>Computational Intelligence</strong>"
         },
         {
-          "title": "Knowledge Representation And Reasoning",
-          "subtitle": "Ontology Engineering<br>Semantic Web<br>Linked Data<br>Multilingualism<br>Logic Models<br>Description Logic<br>Extensions Of Classical Logic<br>Logic Programming<br>Data Integration<br>Content Repressentativeness. Application Contexts<br>Agents and multiagent systems<br>Fuzzy Logic<br>Common Sense Reasoning<br>Qualitative Reasoning<br>Probabilistic Reasoning<br>Model-based Reasoning<br>Non-monotonic Reasoning"
+          "title": "Knowledge Representation And Reasoning"
         }
       ]
     },

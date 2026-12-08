@@ -22,17 +22,19 @@ import { loadData, ROOT, ContentError } from '../build/data.mjs';
 const SCHEMAS = path.join(ROOT, 'schemas');
 const PUBLIC = path.join(ROOT, 'public');
 const rel = (f) => path.relative(ROOT, f).replace(/\\/g, '/');
+const contentDefs = JSON.parse(fs.readFileSync(path.join(SCHEMAS, 'page-content.schema.json'), 'utf8')).definitions || {};
+const contentSchema = (key) => (Object.hasOwn(contentDefs, key) ? `page-content.schema.json#/definitions/${key}` : null);
 const allowlist = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'validation', 'allowlist.json'), 'utf8')).urls;
 
 function schemaValidator() {
   const ajv = new Ajv({ allErrors: true, strict: false, verbose: true });
   addFormats(ajv);
   for (const f of fs.readdirSync(SCHEMAS).filter((x) => x.endsWith('.json'))) ajv.addSchema(JSON.parse(fs.readFileSync(path.join(SCHEMAS, f), 'utf8')), f);
-  return (schema, value, file, errors) => {
+  return (schema, value, file, errors, prefix = '') => {
     const validate = ajv.getSchema(schema);
     if (validate(value)) return;
     for (const e of validate.errors) {
-      const field = (e.instancePath || '/').replace(/^\//, '').replace(/\//g, '.') || '(root)';
+      const field = prefix + (e.instancePath || '/').replace(/^\//, '').replace(/\//g, '.') || '(root)';
       let reason = e.message;
       if (e.keyword === 'required') reason = `missing required field "${e.params.missingProperty}"`;
       if (e.keyword === 'additionalProperties') reason = `unknown field "${e.params.additionalProperty}" (typo?)`;
@@ -69,6 +71,9 @@ export function validate(data) {
       const file = files.pages[`${lang}/${key}`];
       const { key: _k, ...json } = page;
       check('page.schema.json', json, file, errors);
+      // Contenido: definición de su clave en page-content.schema.json, si la hay (las páginas nuevas sin
+      // definición solo se validan con page.schema.json).
+      if (contentSchema(key)) check(contentSchema(key), page.content, file, errors, 'content.');
       if (page.path) {
         if (pagePaths.has(page.path)) errors.push(`${rel(file)} → path: "${page.path}" is also used by ${pagePaths.get(page.path)}`);
         pagePaths.set(page.path, rel(file));
