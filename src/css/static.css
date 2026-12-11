@@ -20,3 +20,94 @@ body.search-results #primary :is(.ast-archive-title, .ast-archive-title span, .e
 	outline: 2px solid var(--ast-global-color-0, #046bd2);
 	outline-offset: 2px;
 }
+
+/*
+ * "Formación" page: the content column had no width limit (unlike the other pages, whose
+ * content sits in a centred 1320px column), so it ran from edge to edge. Same column here,
+ * with a small side margin on screens narrower than that.
+ */
+.eb-wrapper-bkjbhue > .eb-wrapper-inner > .eb-wrapper-inner-blocks {
+	width: 1320px;
+	max-width: calc(100% - 40px);
+	margin-left: auto;
+	margin-right: auto;
+}
+@media (max-width: 1024px) {
+	/* the wrapper itself already has 20px side padding from 768px to 1024px */
+	.eb-wrapper-bkjbhue > .eb-wrapper-inner > .eb-wrapper-inner-blocks { max-width: 100%; }
+}
+@media (max-width: 767px) {
+	.eb-wrapper-bkjbhue > .eb-wrapper-inner > .eb-wrapper-inner-blocks { max-width: calc(100% - 30px); }
+}
+
+/*
+ * "Formación" page, schedule of the training activities (components/training-schedule.njk).
+ * - The intro sentence was drawn under the semi-transparent overlay of the background photo:
+ *   it is lifted above it and gets the same navy panel as the intro box at the top of the page.
+ * - The generic TablePress rule ".tablepress td:nth-child(2){width:81%}" (meant for the 2-column
+ *   activity tables) made the "Actividad" column take most of the width and squeezed
+ *   "Fecha: hora" into a few characters. Here the columns are sized to their content and
+ *   dates/times never break inside a line; on narrow screens the table scrolls horizontally.
+ */
+.training-schedule {
+	/* positioned so it is painted above the dark ::before overlay of the page wrapper
+	   (the overlay covered the intro sentence, which is why it looked washed out) */
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	margin-top: 40px;
+}
+.training-schedule-intro {
+	background-color: #050f65;
+	padding: 20px 30px;
+	margin-bottom: 0;
+}
+.training-schedule-intro p {
+	margin: 0;
+	padding: 0 !important;
+	color: #fff !important;
+	font-size: 17px;
+	line-height: 1.6;
+}
+.training-schedule-intro p strong { color: #fff; }
+.training-schedule .dataTables_scrollBody {
+	background-color: rgba(5, 15, 101, 0.82);
+}
+.training-schedule .tablepress {
+	margin: 0;
+}
+.training-schedule .tablepress td,
+.training-schedule .tablepress th {
+	width: auto;
+	min-width: 0;
+	vertical-align: top;
+	line-height: 1.5;
+}
+.training-schedule .tablepress thead th {
+	vertical-align: middle;
+	white-space: nowrap;
+	font-size: 20px !important;
+}
+.training-schedule .tablepress .column-1 {
+	width: 1%;
+	white-space: nowrap;
+	text-align: center;
+	font-weight: 600 !important;
+}
+.training-schedule .tablepress td.column-2 { min-width: 14em; }
+.training-schedule .tablepress .column-3 { width: 24%; }
+.training-schedule .tablepress td.column-3 { min-width: 11em; }
+.training-schedule .tablepress .column-4 {
+	width: 9em;
+	text-align: center;
+}
+.training-schedule .tablepress .column-5 {
+	width: 1%;
+	white-space: nowrap;
+}
+@media (max-width: 921px) {
+	.training-schedule-intro { padding: 16px 18px; }
+	.training-schedule-intro p { font-size: 16px; }
+	.training-schedule .tablepress { min-width: 760px; }
+	.training-schedule .tablepress thead th { font-size: 18px !important; }
+}

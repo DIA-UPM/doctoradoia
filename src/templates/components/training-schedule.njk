@@ -6,7 +6,8 @@
   The same wrapper classes are produced here statically, so no JavaScript is needed.
 -#}
 {%- set s = page.content.schedule -%}
-{{ s.intro | safe }}
+<div class="training-schedule">
+<div class="training-schedule-intro">{{ s.intro | safe }}</div>
 <div id="tablepress-{{ s.tableId }}_wrapper" class="dataTables_wrapper no-footer"><div class="dataTables_scroll"><div class="dataTables_scrollBody" style="position: relative; overflow: auto; width: 100%;">
 <table id="tablepress-{{ s.tableId }}" class="tablepress tablepress-id-{{ s.tableId }} dataTable no-footer">
 <thead>
@@ -23,4 +24,5 @@
 </tbody>
 </table>
 </div></div></div>
+</div>
 {% if s.after %}{{ s.after | safe }}{% endif %}
